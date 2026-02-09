@@ -1,0 +1,3380 @@
+[
+  {
+    "value": {
+      "items": [
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/founder1.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/demo1.mp4"
+            }
+          },
+          "what_company_does": "We build AI-powered code review tools that catch bugs before they ship. Our tool integrates into the development workflow and uses static analysis combined with machine learning to identify potential issues.",
+          "what_company_will_make": "An IDE plugin that uses machine learning to identify potential bugs in real-time as developers write code. We'll also build a CI/CD integration for automated code review.",
+          "why_pick_idea": "I spent 5 years debugging production issues at Google. 80% of the bugs I fixed could have been caught earlier with better tooling. We've interviewed 47 engineering managers and 31 said they'd pay $500/month for this.",
+          "same_idea_reapply": "First application. N/A.",
+          "all_text_fields": "We build AI-powered code review tools that catch bugs before they ship. Our tool integrates into the development workflow and uses static analysis combined with machine learning to identify potential issues. An IDE plugin that uses machine learning to identify potential bugs in real-time as developers write code. We'll also build a CI/CD integration for automated code review. I spent 5 years debugging production issues at Google. 80% of the bugs I fixed could have been caught earlier with better tooling. We've interviewed 47 engineering managers and 31 said they'd pay $500/month for this. First application. N/A."
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/founder2.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/demo2.mp4"
+            }
+          },
+          "what_company_does": "We are disrupting the enterprise software space with cutting-edge solutions that leverage synergies.",
+          "what_company_will_make": "A revolutionary platform that leverages synergies to optimize workflows and create value.",
+          "why_pick_idea": "We think this is a big market.",
+          "same_idea_reapply": "We applied last batch but didn't get in. Nothing changed really.",
+          "all_text_fields": "We are disrupting the enterprise software space with cutting-edge solutions that leverage synergies. A revolutionary platform that leverages synergies to optimize workflows and create value. We think this is a big market. We applied last batch but didn't get in. Nothing changed really."
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/founder1.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/founder2.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/demo1.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/demo2.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "We build AI-powered code review tools that catch bugs before they ship. Our tool integrates into the development workflow and uses static analysis combined with machine learning to identify potential issues. An IDE plugin that uses machine learning to identify potential bugs in real-time as developers write code. We'll also build a CI/CD integration for automated code review. I spent 5 years debugging production issues at Google. 80% of the bugs I fixed could have been caught earlier with better tooling. We've interviewed 47 engineering managers and 31 said they'd pay $500/month for this. First application. N/A."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "We are disrupting the enterprise software space with cutting-edge solutions that leverage synergies. A revolutionary platform that leverages synergies to optimize workflows and create value. We think this is a big market. We applied last batch but didn't get in. Nothing changed really."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "I spent 5 years debugging production issues at Google. 80% of the bugs I fixed could have been caught earlier with better tooling. We've interviewed 47 engineering managers and 31 said they'd pay $500/month for this.\n\nFirst application. N/A."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "We think this is a big market.\n\nWe applied last batch but didn't get in. Nothing changed really."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/founder1.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/demo1.mp4"
+              }
+            },
+            "all_text": "We build AI-powered code review tools that catch bugs before they ship. Our tool integrates into the development workflow and uses static analysis combined with machine learning to identify potential issues. An IDE plugin that uses machine learning to identify potential bugs in real-time as developers write code. We'll also build a CI/CD integration for automated code review. I spent 5 years debugging production issues at Google. 80% of the bugs I fixed could have been caught earlier with better tooling. We've interviewed 47 engineering managers and 31 said they'd pay $500/month for this. First application. N/A."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/founder2.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/demo2.mp4"
+              }
+            },
+            "all_text": "We are disrupting the enterprise software space with cutting-edge solutions that leverage synergies. A revolutionary platform that leverages synergies to optimize workflows and create value. We think this is a big market. We applied last batch but didn't get in. Nothing changed really."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/retail-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/retail-demo.mp4"
+            }
+          },
+          "what_company_does": "Clearbit for physical retail—we track foot traffic and convert it to actionable customer insights using privacy-preserving computer vision.",
+          "what_company_will_make": "Privacy-preserving sensors + dashboard that tells store owners who visits, when, and what they buy. We start with small retailers and expand to malls.",
+          "why_pick_idea": "My family runs 12 retail stores. I built a prototype that increased their sales 23% by optimizing staff scheduling based on traffic patterns.",
+          "same_idea_reapply": "N/A—first time applying.",
+          "all_text_fields": "Clearbit for physical retail—we track foot traffic and convert it to actionable customer insights using privacy-preserving computer vision. Privacy-preserving sensors + dashboard that tells store owners who visits, when, and what they buy. We start with small retailers and expand to malls. My family runs 12 retail stores. I built a prototype that increased their sales 23% by optimizing staff scheduling based on traffic patterns. N/A—first time applying."
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/inventory-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/inventory-demo.mp4"
+            }
+          },
+          "what_company_does": "We help small businesses manage their inventory with a simple mobile app.",
+          "what_company_will_make": "An inventory management app for small retailers with barcode scanning and low-stock alerts.",
+          "why_pick_idea": "Small businesses need better tools. The alternatives are either too complex or too expensive.",
+          "same_idea_reapply": "Applied twice before. We now have 50 paying customers at $30/month.",
+          "all_text_fields": "We help small businesses manage their inventory with a simple mobile app. An inventory management app for small retailers with barcode scanning and low-stock alerts. Small businesses need better tools. The alternatives are either too complex or too expensive. Applied twice before. We now have 50 paying customers at $30/month."
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/blockchain-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/blockchain-demo.mp4"
+            }
+          },
+          "what_company_does": "Blockchain-based supply chain optimization using quantum computing principles for next-generation enterprises.",
+          "what_company_will_make": "A next-generation platform that will revolutionize how enterprises think about data.",
+          "why_pick_idea": "These are hot technologies. Everyone is talking about blockchain and quantum.",
+          "same_idea_reapply": "Third application. Investors just don't understand our vision yet. We've refined our pitch deck.",
+          "all_text_fields": "Blockchain-based supply chain optimization using quantum computing principles for next-generation enterprises. A next-generation platform that will revolutionize how enterprises think about data. These are hot technologies. Everyone is talking about blockchain and quantum. Third application. Investors just don't understand our vision yet. We've refined our pitch deck."
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/retail-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/inventory-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/blockchain-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/retail-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/inventory-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/blockchain-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "Clearbit for physical retail—we track foot traffic and convert it to actionable customer insights using privacy-preserving computer vision. Privacy-preserving sensors + dashboard that tells store owners who visits, when, and what they buy. We start with small retailers and expand to malls. My family runs 12 retail stores. I built a prototype that increased their sales 23% by optimizing staff scheduling based on traffic patterns. N/A—first time applying."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "We help small businesses manage their inventory with a simple mobile app. An inventory management app for small retailers with barcode scanning and low-stock alerts. Small businesses need better tools. The alternatives are either too complex or too expensive. Applied twice before. We now have 50 paying customers at $30/month."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "Blockchain-based supply chain optimization using quantum computing principles for next-generation enterprises. A next-generation platform that will revolutionize how enterprises think about data. These are hot technologies. Everyone is talking about blockchain and quantum. Third application. Investors just don't understand our vision yet. We've refined our pitch deck."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "My family runs 12 retail stores. I built a prototype that increased their sales 23% by optimizing staff scheduling based on traffic patterns.\n\nN/A—first time applying."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "Small businesses need better tools. The alternatives are either too complex or too expensive.\n\nApplied twice before. We now have 50 paying customers at $30/month."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "These are hot technologies. Everyone is talking about blockchain and quantum.\n\nThird application. Investors just don't understand our vision yet. We've refined our pitch deck."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/retail-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/retail-demo.mp4"
+              }
+            },
+            "all_text": "Clearbit for physical retail—we track foot traffic and convert it to actionable customer insights using privacy-preserving computer vision. Privacy-preserving sensors + dashboard that tells store owners who visits, when, and what they buy. We start with small retailers and expand to malls. My family runs 12 retail stores. I built a prototype that increased their sales 23% by optimizing staff scheduling based on traffic patterns. N/A—first time applying."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/inventory-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/inventory-demo.mp4"
+              }
+            },
+            "all_text": "We help small businesses manage their inventory with a simple mobile app. An inventory management app for small retailers with barcode scanning and low-stock alerts. Small businesses need better tools. The alternatives are either too complex or too expensive. Applied twice before. We now have 50 paying customers at $30/month."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/blockchain-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/blockchain-demo.mp4"
+              }
+            },
+            "all_text": "Blockchain-based supply chain optimization using quantum computing principles for next-generation enterprises. A next-generation platform that will revolutionize how enterprises think about data. These are hot technologies. Everyone is talking about blockchain and quantum. Third application. Investors just don't understand our vision yet. We've refined our pitch deck."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 3
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/ap-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/ap-demo.mp4"
+            }
+          },
+          "what_company_does": "We automate accounts payable for mid-size companies, reducing invoice processing time from 2 days to 2 hours.",
+          "what_company_will_make": "AP automation software with AI-powered invoice processing, approval workflows, and direct integration with major accounting systems.",
+          "why_pick_idea": "I ran finance at a 200-person company. AP took 40% of my team's time. We built internal tools that cut it to 10%. Now we're productizing that.",
+          "same_idea_reapply": "N/A",
+          "all_text_fields": "We automate accounts payable for mid-size companies, reducing invoice processing time from 2 days to 2 hours. AP automation software with AI-powered invoice processing, approval workflows, and direct integration with major accounting systems. I ran finance at a 200-person company. AP took 40% of my team's time. We built internal tools that cut it to 10%. Now we're productizing that. N/A"
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/expense-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/expense-demo.mp4"
+            }
+          },
+          "what_company_does": "We automate expense reporting for growing teams, eliminating manual receipt entry and policy enforcement.",
+          "what_company_will_make": "Expense management with receipt scanning, automatic categorization, and policy enforcement that integrates with major payroll systems.",
+          "why_pick_idea": "At my last startup, expense reports took 2 hours per employee per month. We built a solution that cuts it to 10 minutes.",
+          "same_idea_reapply": "N/A",
+          "all_text_fields": "We automate expense reporting for growing teams, eliminating manual receipt entry and policy enforcement. Expense management with receipt scanning, automatic categorization, and policy enforcement that integrates with major payroll systems. At my last startup, expense reports took 2 hours per employee per month. We built a solution that cuts it to 10 minutes. N/A"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/ap-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/expense-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/ap-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/expense-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "We automate accounts payable for mid-size companies, reducing invoice processing time from 2 days to 2 hours. AP automation software with AI-powered invoice processing, approval workflows, and direct integration with major accounting systems. I ran finance at a 200-person company. AP took 40% of my team's time. We built internal tools that cut it to 10%. Now we're productizing that. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "We automate expense reporting for growing teams, eliminating manual receipt entry and policy enforcement. Expense management with receipt scanning, automatic categorization, and policy enforcement that integrates with major payroll systems. At my last startup, expense reports took 2 hours per employee per month. We built a solution that cuts it to 10 minutes. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "I ran finance at a 200-person company. AP took 40% of my team's time. We built internal tools that cut it to 10%. Now we're productizing that.\n\nN/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "At my last startup, expense reports took 2 hours per employee per month. We built a solution that cuts it to 10 minutes.\n\nN/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/ap-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/ap-demo.mp4"
+              }
+            },
+            "all_text": "We automate accounts payable for mid-size companies, reducing invoice processing time from 2 days to 2 hours. AP automation software with AI-powered invoice processing, approval workflows, and direct integration with major accounting systems. I ran finance at a 200-person company. AP took 40% of my team's time. We built internal tools that cut it to 10%. Now we're productizing that. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/expense-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/expense-demo.mp4"
+              }
+            },
+            "all_text": "We automate expense reporting for growing teams, eliminating manual receipt entry and policy enforcement. Expense management with receipt scanning, automatic categorization, and policy enforcement that integrates with major payroll systems. At my last startup, expense reports took 2 hours per employee per month. We built a solution that cuts it to 10 minutes. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/compiler-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/compiler-demo.mp4"
+            }
+          },
+          "what_company_does": "We've built a compiler that makes Rust code run 40% faster on ARM chips through novel optimization techniques.",
+          "what_company_will_make": "Optimizing compiler for edge computing, starting with Rust and expanding to other systems languages.",
+          "why_pick_idea": "I'm a compiler engineer who worked on LLVM for 7 years. Found these optimizations while profiling IoT devices at my previous job.",
+          "same_idea_reapply": "N/A",
+          "all_text_fields": "We've built a compiler that makes Rust code run 40% faster on ARM chips through novel optimization techniques. Optimizing compiler for edge computing, starting with Rust and expanding to other systems languages. I'm a compiler engineer who worked on LLVM for 7 years. Found these optimizations while profiling IoT devices at my previous job. N/A"
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/future-work-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/future-work-demo.mp4"
+            }
+          },
+          "what_company_does": "We're building the future of work through seamless collaboration tools.",
+          "what_company_will_make": "A platform that synergizes team productivity through innovative workflows.",
+          "why_pick_idea": "Everyone hates meetings. We're solving that.",
+          "same_idea_reapply": "We've applied 4 times. Each time we've iterated on our pitch based on feedback.",
+          "all_text_fields": "We're building the future of work through seamless collaboration tools. A platform that synergizes team productivity through innovative workflows. Everyone hates meetings. We're solving that. We've applied 4 times. Each time we've iterated on our pitch based on feedback."
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/compiler-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/future-work-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/compiler-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/future-work-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "We've built a compiler that makes Rust code run 40% faster on ARM chips through novel optimization techniques. Optimizing compiler for edge computing, starting with Rust and expanding to other systems languages. I'm a compiler engineer who worked on LLVM for 7 years. Found these optimizations while profiling IoT devices at my previous job. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "We're building the future of work through seamless collaboration tools. A platform that synergizes team productivity through innovative workflows. Everyone hates meetings. We're solving that. We've applied 4 times. Each time we've iterated on our pitch based on feedback."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "I'm a compiler engineer who worked on LLVM for 7 years. Found these optimizations while profiling IoT devices at my previous job.\n\nN/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "Everyone hates meetings. We're solving that.\n\nWe've applied 4 times. Each time we've iterated on our pitch based on feedback."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/compiler-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/compiler-demo.mp4"
+              }
+            },
+            "all_text": "We've built a compiler that makes Rust code run 40% faster on ARM chips through novel optimization techniques. Optimizing compiler for edge computing, starting with Rust and expanding to other systems languages. I'm a compiler engineer who worked on LLVM for 7 years. Found these optimizations while profiling IoT devices at my previous job. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/future-work-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/future-work-demo.mp4"
+              }
+            },
+            "all_text": "We're building the future of work through seamless collaboration tools. A platform that synergizes team productivity through innovative workflows. Everyone hates meetings. We're solving that. We've applied 4 times. Each time we've iterated on our pitch based on feedback."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/debug-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/debug-demo.mp4"
+            }
+          },
+          "what_company_does": "Developer tools for debugging microservices—we make it easy to trace requests across 100+ services.",
+          "what_company_will_make": "Distributed tracing with AI-powered root cause analysis that integrates with existing observability stacks.",
+          "why_pick_idea": "Spent 2 years on observability at Uber. Every outage took hours to debug because tracing tools were fragmented. Built internal tools that cut MTTR by 60%.",
+          "same_idea_reapply": "Applied last year. Feedback was our demo wasn't real enough. We now have 15 design partners using our beta daily. Biggest learning: we were building features instead of solving the core problem.",
+          "all_text_fields": "Developer tools for debugging microservices—we make it easy to trace requests across 100+ services. Distributed tracing with AI-powered root cause analysis that integrates with existing observability stacks. Spent 2 years on observability at Uber. Every outage took hours to debug because tracing tools were fragmented. Built internal tools that cut MTTR by 60%. Applied last year. Feedback was our demo wasn't real enough. We now have 15 design partners using our beta daily. Biggest learning: we were building features instead of solving the core problem."
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/collab-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/collab-demo.mp4"
+            }
+          },
+          "what_company_does": "Collaboration tools for remote teams with a focus on async communication.",
+          "what_company_will_make": "Video conferencing with async features like recorded standups and AI-generated summaries.",
+          "why_pick_idea": "Remote work is growing. Teams need better tools.",
+          "same_idea_reapply": "Third application. We've made the product better each time. Still waiting for YC to see the opportunity.",
+          "all_text_fields": "Collaboration tools for remote teams with a focus on async communication. Video conferencing with async features like recorded standups and AI-generated summaries. Remote work is growing. Teams need better tools. Third application. We've made the product better each time. Still waiting for YC to see the opportunity."
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/debug-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/collab-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/debug-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/collab-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "Developer tools for debugging microservices—we make it easy to trace requests across 100+ services. Distributed tracing with AI-powered root cause analysis that integrates with existing observability stacks. Spent 2 years on observability at Uber. Every outage took hours to debug because tracing tools were fragmented. Built internal tools that cut MTTR by 60%. Applied last year. Feedback was our demo wasn't real enough. We now have 15 design partners using our beta daily. Biggest learning: we were building features instead of solving the core problem."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "Collaboration tools for remote teams with a focus on async communication. Video conferencing with async features like recorded standups and AI-generated summaries. Remote work is growing. Teams need better tools. Third application. We've made the product better each time. Still waiting for YC to see the opportunity."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "Spent 2 years on observability at Uber. Every outage took hours to debug because tracing tools were fragmented. Built internal tools that cut MTTR by 60%.\n\nApplied last year. Feedback was our demo wasn't real enough. We now have 15 design partners using our beta daily. Biggest learning: we were building features instead of solving the core problem."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "Remote work is growing. Teams need better tools.\n\nThird application. We've made the product better each time. Still waiting for YC to see the opportunity."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/debug-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/debug-demo.mp4"
+              }
+            },
+            "all_text": "Developer tools for debugging microservices—we make it easy to trace requests across 100+ services. Distributed tracing with AI-powered root cause analysis that integrates with existing observability stacks. Spent 2 years on observability at Uber. Every outage took hours to debug because tracing tools were fragmented. Built internal tools that cut MTTR by 60%. Applied last year. Feedback was our demo wasn't real enough. We now have 15 design partners using our beta daily. Biggest learning: we were building features instead of solving the core problem."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/collab-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/collab-demo.mp4"
+              }
+            },
+            "all_text": "Collaboration tools for remote teams with a focus on async communication. Video conferencing with async features like recorded standups and AI-generated summaries. Remote work is growing. Teams need better tools. Third application. We've made the product better each time. Still waiting for YC to see the opportunity."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/medical-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/medical-demo.mp4"
+            }
+          },
+          "what_company_does": "We're building diagnostic AI for dermatologists—our tool analyzes skin lesion images and provides differential diagnoses with 94% accuracy.",
+          "what_company_will_make": "FDA-cleared diagnostic tool for dermatology practices, starting with melanoma detection and expanding to 50 skin conditions.",
+          "why_pick_idea": "I'm a dermatologist who sees 40 patients/day. Half are unnecessary referrals that AI could triage. My co-founder built the image recognition system at Apple.",
+          "same_idea_reapply": "N/A",
+          "all_text_fields": "We're building diagnostic AI for dermatologists—our tool analyzes skin lesion images and provides differential diagnoses with 94% accuracy. FDA-cleared diagnostic tool for dermatology practices, starting with melanoma detection and expanding to 50 skin conditions. I'm a dermatologist who sees 40 patients/day. Half are unnecessary referrals that AI could triage. My co-founder built the image recognition system at Apple. N/A"
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/fitness-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/fitness-demo.mp4"
+            }
+          },
+          "what_company_does": "Fitness app with AI-powered workout recommendations based on your goals and equipment.",
+          "what_company_will_make": "Mobile app that creates personalized workout plans and tracks progress over time.",
+          "why_pick_idea": "People want to get fit but don't know where to start. We make it easy.",
+          "same_idea_reapply": "N/A",
+          "all_text_fields": "Fitness app with AI-powered workout recommendations based on your goals and equipment. Mobile app that creates personalized workout plans and tracks progress over time. People want to get fit but don't know where to start. We make it easy. N/A"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/medical-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/fitness-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/medical-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/fitness-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "We're building diagnostic AI for dermatologists—our tool analyzes skin lesion images and provides differential diagnoses with 94% accuracy. FDA-cleared diagnostic tool for dermatology practices, starting with melanoma detection and expanding to 50 skin conditions. I'm a dermatologist who sees 40 patients/day. Half are unnecessary referrals that AI could triage. My co-founder built the image recognition system at Apple. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "Fitness app with AI-powered workout recommendations based on your goals and equipment. Mobile app that creates personalized workout plans and tracks progress over time. People want to get fit but don't know where to start. We make it easy. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "I'm a dermatologist who sees 40 patients/day. Half are unnecessary referrals that AI could triage. My co-founder built the image recognition system at Apple.\n\nN/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "People want to get fit but don't know where to start. We make it easy.\n\nN/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/medical-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/medical-demo.mp4"
+              }
+            },
+            "all_text": "We're building diagnostic AI for dermatologists—our tool analyzes skin lesion images and provides differential diagnoses with 94% accuracy. FDA-cleared diagnostic tool for dermatology practices, starting with melanoma detection and expanding to 50 skin conditions. I'm a dermatologist who sees 40 patients/day. Half are unnecessary referrals that AI could triage. My co-founder built the image recognition system at Apple. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/fitness-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/fitness-demo.mp4"
+              }
+            },
+            "all_text": "Fitness app with AI-powered workout recommendations based on your goals and equipment. Mobile app that creates personalized workout plans and tracks progress over time. People want to get fit but don't know where to start. We make it easy. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/security-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/security-demo.mp4"
+            }
+          },
+          "what_company_does": "Automated security compliance for startups—we help companies get SOC 2 certified in weeks instead of months.",
+          "what_company_will_make": "Platform that continuously monitors your infrastructure, auto-generates evidence, and guides you through the audit process.",
+          "why_pick_idea": "Ran security at 3 startups. Each time, SOC 2 took 6 months and $100k+ in consulting fees. We've automated 80% of the work.",
+          "same_idea_reapply": "Applied 6 months ago. Feedback was we needed more traction. Now have 25 paying customers ($3k/month avg) and just closed our first enterprise deal at $50k ARR.",
+          "all_text_fields": "Automated security compliance for startups—we help companies get SOC 2 certified in weeks instead of months. Platform that continuously monitors your infrastructure, auto-generates evidence, and guides you through the audit process. Ran security at 3 startups. Each time, SOC 2 took 6 months and $100k+ in consulting fees. We've automated 80% of the work. Applied 6 months ago. Feedback was we needed more traction. Now have 25 paying customers ($3k/month avg) and just closed our first enterprise deal at $50k ARR."
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/crm-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/crm-demo.mp4"
+            }
+          },
+          "what_company_does": "CRM for small businesses with a focus on simplicity.",
+          "what_company_will_make": "Simple CRM that small business owners can set up in 5 minutes without any training.",
+          "why_pick_idea": "Salesforce is too complex for small businesses. They need something simpler.",
+          "same_idea_reapply": "Second application. We've improved the UI based on user feedback.",
+          "all_text_fields": "CRM for small businesses with a focus on simplicity. Simple CRM that small business owners can set up in 5 minutes without any training. Salesforce is too complex for small businesses. They need something simpler. Second application. We've improved the UI based on user feedback."
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/security-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/crm-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/security-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/crm-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "Automated security compliance for startups—we help companies get SOC 2 certified in weeks instead of months. Platform that continuously monitors your infrastructure, auto-generates evidence, and guides you through the audit process. Ran security at 3 startups. Each time, SOC 2 took 6 months and $100k+ in consulting fees. We've automated 80% of the work. Applied 6 months ago. Feedback was we needed more traction. Now have 25 paying customers ($3k/month avg) and just closed our first enterprise deal at $50k ARR."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "CRM for small businesses with a focus on simplicity. Simple CRM that small business owners can set up in 5 minutes without any training. Salesforce is too complex for small businesses. They need something simpler. Second application. We've improved the UI based on user feedback."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "Ran security at 3 startups. Each time, SOC 2 took 6 months and $100k+ in consulting fees. We've automated 80% of the work.\n\nApplied 6 months ago. Feedback was we needed more traction. Now have 25 paying customers ($3k/month avg) and just closed our first enterprise deal at $50k ARR."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "Salesforce is too complex for small businesses. They need something simpler.\n\nSecond application. We've improved the UI based on user feedback."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/security-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/security-demo.mp4"
+              }
+            },
+            "all_text": "Automated security compliance for startups—we help companies get SOC 2 certified in weeks instead of months. Platform that continuously monitors your infrastructure, auto-generates evidence, and guides you through the audit process. Ran security at 3 startups. Each time, SOC 2 took 6 months and $100k+ in consulting fees. We've automated 80% of the work. Applied 6 months ago. Feedback was we needed more traction. Now have 25 paying customers ($3k/month avg) and just closed our first enterprise deal at $50k ARR."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/crm-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/crm-demo.mp4"
+              }
+            },
+            "all_text": "CRM for small businesses with a focus on simplicity. Simple CRM that small business owners can set up in 5 minutes without any training. Salesforce is too complex for small businesses. They need something simpler. Second application. We've improved the UI based on user feedback."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/legal-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/legal-demo.mp4"
+            }
+          },
+          "what_company_does": "AI contract review for startups—we analyze NDAs, SAFEs, and employment agreements in seconds.",
+          "what_company_will_make": "Contract analysis platform that flags risks, suggests edits, and tracks changes across all your legal documents.",
+          "why_pick_idea": "I'm a former BigLaw associate. 70% of startup legal spend is on routine contract review that AI can handle. Built this to help my friends' startups.",
+          "same_idea_reapply": "N/A",
+          "all_text_fields": "AI contract review for startups—we analyze NDAs, SAFEs, and employment agreements in seconds. Contract analysis platform that flags risks, suggests edits, and tracks changes across all your legal documents. I'm a former BigLaw associate. 70% of startup legal spend is on routine contract review that AI can handle. Built this to help my friends' startups. N/A"
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/hr-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/hr-demo.mp4"
+            }
+          },
+          "what_company_does": "HR software for small teams with payroll, benefits, and compliance in one place.",
+          "what_company_will_make": "All-in-one HR platform that handles everything from hiring to offboarding.",
+          "why_pick_idea": "Small companies need HR software that just works. Current solutions are fragmented.",
+          "same_idea_reapply": "N/A",
+          "all_text_fields": "HR software for small teams with payroll, benefits, and compliance in one place. All-in-one HR platform that handles everything from hiring to offboarding. Small companies need HR software that just works. Current solutions are fragmented. N/A"
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/payments-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/payments-demo.mp4"
+            }
+          },
+          "what_company_does": "B2B payments for Africa—we enable cross-border payments in 15 African countries with next-day settlement.",
+          "what_company_will_make": "Payment infrastructure that handles currency conversion, compliance, and settlement across African markets.",
+          "why_pick_idea": "My co-founder ran payments at a pan-African fintech. I built the treasury system at Stripe. Together we've processed $2B in payments. Africa's businesses are growing but payment rails haven't kept up—transaction costs are 5x higher than developed markets.",
+          "same_idea_reapply": "N/A",
+          "all_text_fields": "B2B payments for Africa—we enable cross-border payments in 15 African countries with next-day settlement. Payment infrastructure that handles currency conversion, compliance, and settlement across African markets. My co-founder ran payments at a pan-African fintech. I built the treasury system at Stripe. Together we've processed $2B in payments. Africa's businesses are growing but payment rails haven't kept up—transaction costs are 5x higher than developed markets. N/A"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/legal-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/hr-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/payments-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/legal-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/hr-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/payments-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "AI contract review for startups—we analyze NDAs, SAFEs, and employment agreements in seconds. Contract analysis platform that flags risks, suggests edits, and tracks changes across all your legal documents. I'm a former BigLaw associate. 70% of startup legal spend is on routine contract review that AI can handle. Built this to help my friends' startups. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "HR software for small teams with payroll, benefits, and compliance in one place. All-in-one HR platform that handles everything from hiring to offboarding. Small companies need HR software that just works. Current solutions are fragmented. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "B2B payments for Africa—we enable cross-border payments in 15 African countries with next-day settlement. Payment infrastructure that handles currency conversion, compliance, and settlement across African markets. My co-founder ran payments at a pan-African fintech. I built the treasury system at Stripe. Together we've processed $2B in payments. Africa's businesses are growing but payment rails haven't kept up—transaction costs are 5x higher than developed markets. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "I'm a former BigLaw associate. 70% of startup legal spend is on routine contract review that AI can handle. Built this to help my friends' startups.\n\nN/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "Small companies need HR software that just works. Current solutions are fragmented.\n\nN/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "My co-founder ran payments at a pan-African fintech. I built the treasury system at Stripe. Together we've processed $2B in payments. Africa's businesses are growing but payment rails haven't kept up—transaction costs are 5x higher than developed markets.\n\nN/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/legal-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/legal-demo.mp4"
+              }
+            },
+            "all_text": "AI contract review for startups—we analyze NDAs, SAFEs, and employment agreements in seconds. Contract analysis platform that flags risks, suggests edits, and tracks changes across all your legal documents. I'm a former BigLaw associate. 70% of startup legal spend is on routine contract review that AI can handle. Built this to help my friends' startups. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/hr-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/hr-demo.mp4"
+              }
+            },
+            "all_text": "HR software for small teams with payroll, benefits, and compliance in one place. All-in-one HR platform that handles everything from hiring to offboarding. Small companies need HR software that just works. Current solutions are fragmented. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/payments-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/payments-demo.mp4"
+              }
+            },
+            "all_text": "B2B payments for Africa—we enable cross-border payments in 15 African countries with next-day settlement. Payment infrastructure that handles currency conversion, compliance, and settlement across African markets. My co-founder ran payments at a pan-African fintech. I built the treasury system at Stripe. Together we've processed $2B in payments. Africa's businesses are growing but payment rails haven't kept up—transaction costs are 5x higher than developed markets. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 3
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/construction-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/construction-demo.mp4"
+            }
+          },
+          "what_company_does": "Project management for construction—we replace spreadsheets and paper with real-time job site coordination.",
+          "what_company_will_make": "Mobile-first project management tool with photo documentation, RFI tracking, and subcontractor coordination.",
+          "why_pick_idea": "Third-generation contractor. Our family business runs 20 projects at a time and everything is still on paper. Built this for ourselves first.",
+          "same_idea_reapply": "Applied last batch. Was told we needed more validation. Since then: 45 contractors using us, $18k MRR, 95% monthly retention. Key learning: contractors hate desktop apps—had to rebuild for mobile-first.",
+          "all_text_fields": "Project management for construction—we replace spreadsheets and paper with real-time job site coordination. Mobile-first project management tool with photo documentation, RFI tracking, and subcontractor coordination. Third-generation contractor. Our family business runs 20 projects at a time and everything is still on paper. Built this for ourselves first. Applied last batch. Was told we needed more validation. Since then: 45 contractors using us, $18k MRR, 95% monthly retention. Key learning: contractors hate desktop apps—had to rebuild for mobile-first."
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/generic-saas-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/generic-saas-demo.mp4"
+            }
+          },
+          "what_company_does": "We're building enterprise software that helps companies work better.",
+          "what_company_will_make": "A comprehensive platform for enterprise productivity.",
+          "why_pick_idea": "Enterprise software is a big market.",
+          "same_idea_reapply": "First application.",
+          "all_text_fields": "We're building enterprise software that helps companies work better. A comprehensive platform for enterprise productivity. Enterprise software is a big market. First application."
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/construction-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/generic-saas-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/construction-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/generic-saas-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "Project management for construction—we replace spreadsheets and paper with real-time job site coordination. Mobile-first project management tool with photo documentation, RFI tracking, and subcontractor coordination. Third-generation contractor. Our family business runs 20 projects at a time and everything is still on paper. Built this for ourselves first. Applied last batch. Was told we needed more validation. Since then: 45 contractors using us, $18k MRR, 95% monthly retention. Key learning: contractors hate desktop apps—had to rebuild for mobile-first."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "We're building enterprise software that helps companies work better. A comprehensive platform for enterprise productivity. Enterprise software is a big market. First application."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "Third-generation contractor. Our family business runs 20 projects at a time and everything is still on paper. Built this for ourselves first.\n\nApplied last batch. Was told we needed more validation. Since then: 45 contractors using us, $18k MRR, 95% monthly retention. Key learning: contractors hate desktop apps—had to rebuild for mobile-first."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "Enterprise software is a big market.\n\nFirst application."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/construction-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/construction-demo.mp4"
+              }
+            },
+            "all_text": "Project management for construction—we replace spreadsheets and paper with real-time job site coordination. Mobile-first project management tool with photo documentation, RFI tracking, and subcontractor coordination. Third-generation contractor. Our family business runs 20 projects at a time and everything is still on paper. Built this for ourselves first. Applied last batch. Was told we needed more validation. Since then: 45 contractors using us, $18k MRR, 95% monthly retention. Key learning: contractors hate desktop apps—had to rebuild for mobile-first."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/generic-saas-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/generic-saas-demo.mp4"
+              }
+            },
+            "all_text": "We're building enterprise software that helps companies work better. A comprehensive platform for enterprise productivity. Enterprise software is a big market. First application."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/minimal-founder1.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/minimal-demo1.mp4"
+            }
+          },
+          "what_company_does": "We do data.",
+          "what_company_will_make": "Data platform.",
+          "why_pick_idea": "Data is important.",
+          "same_idea_reapply": "No.",
+          "all_text_fields": "We do data. Data platform. Data is important. No."
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/minimal-founder2.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/minimal-demo2.mp4"
+            }
+          },
+          "what_company_does": "Analytics.",
+          "what_company_will_make": "Analytics tool.",
+          "why_pick_idea": "Companies need analytics.",
+          "same_idea_reapply": "N/A.",
+          "all_text_fields": "Analytics. Analytics tool. Companies need analytics. N/A."
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/minimal-founder1.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/minimal-founder2.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/minimal-demo1.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/minimal-demo2.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "We do data. Data platform. Data is important. No."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "Analytics. Analytics tool. Companies need analytics. N/A."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "Data is important.\n\nNo."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "Companies need analytics.\n\nN/A."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/minimal-founder1.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/minimal-demo1.mp4"
+              }
+            },
+            "all_text": "We do data. Data platform. Data is important. No."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/minimal-founder2.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/minimal-demo2.mp4"
+              }
+            },
+            "all_text": "Analytics. Analytics tool. Companies need analytics. N/A."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/agtech-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/agtech-demo.mp4"
+            }
+          },
+          "what_company_does": "Precision agriculture for small farms—we use satellite imagery and soil sensors to optimize irrigation and fertilizer use.",
+          "what_company_will_make": "Mobile app + IoT sensors that give farmers real-time recommendations on water and nutrient management. Increases yields 20% while reducing water use 30%.",
+          "why_pick_idea": "My parents are farmers in the Central Valley. Watched them struggle with water restrictions while big ag farms had precision tools. Built a prototype that saved them $40k last year on their 200-acre operation.",
+          "same_idea_reapply": "N/A",
+          "all_text_fields": "Precision agriculture for small farms—we use satellite imagery and soil sensors to optimize irrigation and fertilizer use. Mobile app + IoT sensors that give farmers real-time recommendations on water and nutrient management. Increases yields 20% while reducing water use 30%. My parents are farmers in the Central Valley. Watched them struggle with water restrictions while big ag farms had precision tools. Built a prototype that saved them $40k last year on their 200-acre operation. N/A"
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/foodtech-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/foodtech-demo.mp4"
+            }
+          },
+          "what_company_does": "We're revolutionizing the food industry with innovative solutions.",
+          "what_company_will_make": "A platform that connects farms to consumers.",
+          "why_pick_idea": "Food is a massive market and ripe for disruption.",
+          "same_idea_reapply": "N/A",
+          "all_text_fields": "We're revolutionizing the food industry with innovative solutions. A platform that connects farms to consumers. Food is a massive market and ripe for disruption. N/A"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/agtech-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/foodtech-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/agtech-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/foodtech-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "Precision agriculture for small farms—we use satellite imagery and soil sensors to optimize irrigation and fertilizer use. Mobile app + IoT sensors that give farmers real-time recommendations on water and nutrient management. Increases yields 20% while reducing water use 30%. My parents are farmers in the Central Valley. Watched them struggle with water restrictions while big ag farms had precision tools. Built a prototype that saved them $40k last year on their 200-acre operation. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "We're revolutionizing the food industry with innovative solutions. A platform that connects farms to consumers. Food is a massive market and ripe for disruption. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "My parents are farmers in the Central Valley. Watched them struggle with water restrictions while big ag farms had precision tools. Built a prototype that saved them $40k last year on their 200-acre operation.\n\nN/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "Food is a massive market and ripe for disruption.\n\nN/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/agtech-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/agtech-demo.mp4"
+              }
+            },
+            "all_text": "Precision agriculture for small farms—we use satellite imagery and soil sensors to optimize irrigation and fertilizer use. Mobile app + IoT sensors that give farmers real-time recommendations on water and nutrient management. Increases yields 20% while reducing water use 30%. My parents are farmers in the Central Valley. Watched them struggle with water restrictions while big ag farms had precision tools. Built a prototype that saved them $40k last year on their 200-acre operation. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/foodtech-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/foodtech-demo.mp4"
+              }
+            },
+            "all_text": "We're revolutionizing the food industry with innovative solutions. A platform that connects farms to consumers. Food is a massive market and ripe for disruption. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/ecommerce-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/ecommerce-demo.mp4"
+            }
+          },
+          "what_company_does": "Returns management for e-commerce—we help brands reduce return rates and process returns efficiently.",
+          "what_company_will_make": "Platform that predicts which orders are likely to be returned (using ML on purchase history, sizing data, etc.) and automates the returns process for unavoidable returns.",
+          "why_pick_idea": "Led ops at an e-commerce brand where 25% of orders were returned, each costing $15 to process. Built predictive models that cut returns 40% and processing costs 60%.",
+          "same_idea_reapply": "First time applying. Bootstrapped to $50k MRR serving 12 D2C brands.",
+          "all_text_fields": "Returns management for e-commerce—we help brands reduce return rates and process returns efficiently. Platform that predicts which orders are likely to be returned (using ML on purchase history, sizing data, etc.) and automates the returns process for unavoidable returns. Led ops at an e-commerce brand where 25% of orders were returned, each costing $15 to process. Built predictive models that cut returns 40% and processing costs 60%. First time applying. Bootstrapped to $50k MRR serving 12 D2C brands."
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/shipping-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/shipping-demo.mp4"
+            }
+          },
+          "what_company_does": "Shipping optimization for e-commerce stores.",
+          "what_company_will_make": "Tool that finds the cheapest shipping rates across carriers.",
+          "why_pick_idea": "Shipping is expensive. We make it cheaper.",
+          "same_idea_reapply": "Applied before. We've added more carrier integrations.",
+          "all_text_fields": "Shipping optimization for e-commerce stores. Tool that finds the cheapest shipping rates across carriers. Shipping is expensive. We make it cheaper. Applied before. We've added more carrier integrations."
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/ecommerce-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/shipping-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/ecommerce-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/shipping-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "Returns management for e-commerce—we help brands reduce return rates and process returns efficiently. Platform that predicts which orders are likely to be returned (using ML on purchase history, sizing data, etc.) and automates the returns process for unavoidable returns. Led ops at an e-commerce brand where 25% of orders were returned, each costing $15 to process. Built predictive models that cut returns 40% and processing costs 60%. First time applying. Bootstrapped to $50k MRR serving 12 D2C brands."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "Shipping optimization for e-commerce stores. Tool that finds the cheapest shipping rates across carriers. Shipping is expensive. We make it cheaper. Applied before. We've added more carrier integrations."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "Led ops at an e-commerce brand where 25% of orders were returned, each costing $15 to process. Built predictive models that cut returns 40% and processing costs 60%.\n\nFirst time applying. Bootstrapped to $50k MRR serving 12 D2C brands."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "Shipping is expensive. We make it cheaper.\n\nApplied before. We've added more carrier integrations."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/ecommerce-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/ecommerce-demo.mp4"
+              }
+            },
+            "all_text": "Returns management for e-commerce—we help brands reduce return rates and process returns efficiently. Platform that predicts which orders are likely to be returned (using ML on purchase history, sizing data, etc.) and automates the returns process for unavoidable returns. Led ops at an e-commerce brand where 25% of orders were returned, each costing $15 to process. Built predictive models that cut returns 40% and processing costs 60%. First time applying. Bootstrapped to $50k MRR serving 12 D2C brands."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/shipping-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/shipping-demo.mp4"
+              }
+            },
+            "all_text": "Shipping optimization for e-commerce stores. Tool that finds the cheapest shipping rates across carriers. Shipping is expensive. We make it cheaper. Applied before. We've added more carrier integrations."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/app1-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/app1-demo.mp4"
+            }
+          },
+          "what_company_does": "We build developer tools that make APIs easier to test and debug.",
+          "what_company_will_make": "API testing platform with automatic mock generation and regression detection.",
+          "why_pick_idea": "Spent 8 years as a backend engineer. API testing is still manual and tedious. Built this to solve my own problem.",
+          "same_idea_reapply": "N/A",
+          "all_text_fields": "We build developer tools that make APIs easier to test and debug. API testing platform with automatic mock generation and regression detection. Spent 8 years as a backend engineer. API testing is still manual and tedious. Built this to solve my own problem. N/A"
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/app2-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/app2-demo.mp4"
+            }
+          },
+          "what_company_does": "Marketplace for industrial equipment rentals—we're the Airbnb for excavators and cranes.",
+          "what_company_will_make": "Two-sided marketplace connecting construction companies with idle equipment to those who need short-term rentals.",
+          "why_pick_idea": "My co-founder's construction company has $2M in equipment that sits idle 60% of the time. Discovered this is industry-wide. 10 companies on waitlist.",
+          "same_idea_reapply": "N/A",
+          "all_text_fields": "Marketplace for industrial equipment rentals—we're the Airbnb for excavators and cranes. Two-sided marketplace connecting construction companies with idle equipment to those who need short-term rentals. My co-founder's construction company has $2M in equipment that sits idle 60% of the time. Discovered this is industry-wide. 10 companies on waitlist. N/A"
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/app3-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/app3-demo.mp4"
+            }
+          },
+          "what_company_does": "AI tutoring for K-12 students—personalized learning that adapts to each student's pace and style.",
+          "what_company_will_make": "Mobile app with AI tutor that helps students with homework, explains concepts, and tracks progress for parents.",
+          "why_pick_idea": "Former teacher who saw students falling behind because one-size-fits-all instruction doesn't work. Tested with 50 students—average grade improvement of one letter grade.",
+          "same_idea_reapply": "Second application. Last time we had an idea but no product. Now have 500 active students and $8k MRR.",
+          "all_text_fields": "AI tutoring for K-12 students—personalized learning that adapts to each student's pace and style. Mobile app with AI tutor that helps students with homework, explains concepts, and tracks progress for parents. Former teacher who saw students falling behind because one-size-fits-all instruction doesn't work. Tested with 50 students—average grade improvement of one letter grade. Second application. Last time we had an idea but no product. Now have 500 active students and $8k MRR."
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/app4-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/app4-demo.mp4"
+            }
+          },
+          "what_company_does": "Software for veterinary clinics—practice management, scheduling, and client communication.",
+          "what_company_will_make": "All-in-one platform replacing 5 different tools vets currently use, with telemedicine and automated reminders.",
+          "why_pick_idea": "My wife is a vet. Her clinic uses 5 different tools that don't talk to each other. Built a prototype that saves her staff 2 hours/day.",
+          "same_idea_reapply": "N/A",
+          "all_text_fields": "Software for veterinary clinics—practice management, scheduling, and client communication. All-in-one platform replacing 5 different tools vets currently use, with telemedicine and automated reminders. My wife is a vet. Her clinic uses 5 different tools that don't talk to each other. Built a prototype that saves her staff 2 hours/day. N/A"
+        },
+        {
+          "founder_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/app5-founder.mp4"
+            }
+          },
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/app5-demo.mp4"
+            }
+          },
+          "what_company_does": "We help SMBs with digital transformation.",
+          "what_company_will_make": "Consulting platform.",
+          "why_pick_idea": "Digital transformation is the future.",
+          "same_idea_reapply": "Third try.",
+          "all_text_fields": "We help SMBs with digital transformation. Consulting platform. Digital transformation is the future. Third try."
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app1-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app2-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app3-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app4-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "founder-video-quality-scorer",
+          "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app5-founder.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app1-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app2-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app3-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app4-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "demo-video-quality-scorer",
+          "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+          "input": {
+            "video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app5-demo.mp4"
+              }
+            }
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "We build developer tools that make APIs easier to test and debug. API testing platform with automatic mock generation and regression detection. Spent 8 years as a backend engineer. API testing is still manual and tedious. Built this to solve my own problem. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "Marketplace for industrial equipment rentals—we're the Airbnb for excavators and cranes. Two-sided marketplace connecting construction companies with idle equipment to those who need short-term rentals. My co-founder's construction company has $2M in equipment that sits idle 60% of the time. Discovered this is industry-wide. 10 companies on waitlist. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "AI tutoring for K-12 students—personalized learning that adapts to each student's pace and style. Mobile app with AI tutor that helps students with homework, explains concepts, and tracks progress for parents. Former teacher who saw students falling behind because one-size-fits-all instruction doesn't work. Tested with 50 students—average grade improvement of one letter grade. Second application. Last time we had an idea but no product. Now have 500 active students and $8k MRR."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "Software for veterinary clinics—practice management, scheduling, and client communication. All-in-one platform replacing 5 different tools vets currently use, with telemedicine and automated reminders. My wife is a vet. Her clinic uses 5 different tools that don't talk to each other. Built a prototype that saves her staff 2 hours/day. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "written-communication-scorer",
+          "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+          "input": {
+            "text": "We help SMBs with digital transformation. Consulting platform. Digital transformation is the future. Third try."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "Spent 8 years as a backend engineer. API testing is still manual and tedious. Built this to solve my own problem.\n\nN/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "My co-founder's construction company has $2M in equipment that sits idle 60% of the time. Discovered this is industry-wide. 10 companies on waitlist.\n\nN/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "Former teacher who saw students falling behind because one-size-fits-all instruction doesn't work. Tested with 50 students—average grade improvement of one letter grade.\n\nSecond application. Last time we had an idea but no product. Now have 500 active students and $8k MRR."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "My wife is a vet. Her clinic uses 5 different tools that don't talk to each other. Built a prototype that saves her staff 2 hours/day.\n\nN/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "intellectual-honesty-scorer",
+          "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+          "input": {
+            "text": "Digital transformation is the future.\n\nThird try."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app1-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app1-demo.mp4"
+              }
+            },
+            "all_text": "We build developer tools that make APIs easier to test and debug. API testing platform with automatic mock generation and regression detection. Spent 8 years as a backend engineer. API testing is still manual and tedious. Built this to solve my own problem. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app2-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app2-demo.mp4"
+              }
+            },
+            "all_text": "Marketplace for industrial equipment rentals—we're the Airbnb for excavators and cranes. Two-sided marketplace connecting construction companies with idle equipment to those who need short-term rentals. My co-founder's construction company has $2M in equipment that sits idle 60% of the time. Discovered this is industry-wide. 10 companies on waitlist. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app3-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app3-demo.mp4"
+              }
+            },
+            "all_text": "AI tutoring for K-12 students—personalized learning that adapts to each student's pace and style. Mobile app with AI tutor that helps students with homework, explains concepts, and tracks progress for parents. Former teacher who saw students falling behind because one-size-fits-all instruction doesn't work. Tested with 50 students—average grade improvement of one letter grade. Second application. Last time we had an idea but no product. Now have 500 active students and $8k MRR."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app4-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app4-demo.mp4"
+              }
+            },
+            "all_text": "Software for veterinary clinics—practice management, scheduling, and client communication. All-in-one platform replacing 5 different tools vets currently use, with telemedicine and automated reminders. My wife is a vet. Her clinic uses 5 different tools that don't talk to each other. Built a prototype that saves her staff 2 hours/day. N/A"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "pitch-coherence-scorer",
+          "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+          "input": {
+            "founder_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app5-founder.mp4"
+              }
+            },
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/app5-demo.mp4"
+              }
+            },
+            "all_text": "We help SMBs with digital transformation. Consulting platform. Digital transformation is the future. Third try."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 5
+  }
+]

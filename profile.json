@@ -1,0 +1,37 @@
+{
+  "description": "Default profile",
+  "tasks": [
+    {
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "founder-video-quality-scorer",
+      "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf"
+    },
+    {
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "demo-video-quality-scorer",
+      "commit": "af326e24021cedff4531d563bd1af3dc082214a9"
+    },
+    {
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "written-communication-scorer",
+      "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40"
+    },
+    {
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "intellectual-honesty-scorer",
+      "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4"
+    },
+    {
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "pitch-coherence-scorer",
+      "commit": "5f21045f044000fe926cad7701edfd6e9b238652"
+    }
+  ],
+  "profile": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "type": "vector.function",
+  "description": "Ranks YC application presentations by communication quality. Compares how applications present founders, demonstrate products, and communicate in writing. Evaluates founder video quality, demo video quality, written communication, intellectual honesty, and pitch coherence. Returns a probability distribution where higher scores indicate better presentation quality.",
+  "input_schema": {
+    "type": "object",
+    "description": "Input for ranking YC applications by presentation quality. Provide an array of presentation objects to compare.",
+    "properties": {
+      "items": {
+        "type": "array",
+        "description": "Array of YC application presentations to rank by presentation quality. Each presentation contains founder video, demo video, and written responses.",
+        "minItems": 2,
+        "items": {
+          "type": "object",
+          "description": "A single YC application presentation with all components",
+          "properties": {
+            "founder_video": {
+              "type": "video",
+              "description": "Video of founders introducing themselves, their team, backgrounds, and passion for the problem"
+            },
+            "demo_video": {
+              "type": "video",
+              "description": "Video demonstrating the product or prototype in action"
+            },
+            "what_company_does": {
+              "type": "string",
+              "description": "Written explanation of what the company does and its core purpose"
+            },
+            "what_company_will_make": {
+              "type": "string",
+              "description": "Written description of what product or service will be built"
+            },
+            "why_pick_idea": {
+              "type": "string",
+              "description": "Written explanation of why the founders chose this particular idea"
+            },
+            "same_idea_reapply": {
+              "type": "string",
+              "description": "Written response about reapplication with the same idea (if applicable) and what changed"
+            },
+            "all_text_fields": {
+              "type": "string",
+              "description": "Concatenated text from all written responses for holistic quality assessment"
+            }
+          },
+          "required": [
+            "founder_video",
+            "demo_video",
+            "what_company_does",
+            "what_company_will_make",
+            "why_pick_idea",
+            "same_idea_reapply",
+            "all_text_fields"
+          ]
+        }
+      }
+    },
+    "required": [
+      "items"
+    ]
+  },
+  "input_maps": [
+    {
+      "$starlark": "[item['founder_video'] for item in input['items']]"
+    },
+    {
+      "$starlark": "[item['demo_video'] for item in input['items']]"
+    },
+    {
+      "$starlark": "[item['all_text_fields'] for item in input['items']]"
+    },
+    {
+      "$starlark": "[item['why_pick_idea'] + '\\n\\n' + item['same_idea_reapply'] for item in input['items']]"
+    },
+    {
+      "$starlark": "[[item['founder_video'], item['demo_video'], item['all_text_fields']] for item in input['items']]"
+    }
+  ],
+  "tasks": [
+    {
+      "type": "scalar.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "founder-video-quality-scorer",
+      "commit": "ffd765d5346e5ea4bf8f08e913e7268bf361deaf",
+      "map": 0,
+      "input": {
+        "$starlark": "{'video': map}"
+      },
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+      }
+    },
+    {
+      "type": "scalar.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "demo-video-quality-scorer",
+      "commit": "af326e24021cedff4531d563bd1af3dc082214a9",
+      "map": 1,
+      "input": {
+        "$starlark": "{'video': map}"
+      },
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+      }
+    },
+    {
+      "type": "scalar.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "written-communication-scorer",
+      "commit": "6cb4918c1db9d1364485e8bd4b6442536774da40",
+      "map": 2,
+      "input": {
+        "$starlark": "{'text': map}"
+      },
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+      }
+    },
+    {
+      "type": "scalar.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "intellectual-honesty-scorer",
+      "commit": "dde621edc4f5bd609f04246eab09b55719a85eb4",
+      "map": 3,
+      "input": {
+        "$starlark": "{'text': map}"
+      },
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+      }
+    },
+    {
+      "type": "scalar.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "pitch-coherence-scorer",
+      "commit": "5f21045f044000fe926cad7701edfd6e9b238652",
+      "map": 4,
+      "input": {
+        "$starlark": "{'founder_video': map[0], 'demo_video': map[1], 'all_text': map[2]}"
+      },
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o * 0.9 + 0.1 for o in output])"
+      }
+    }
+  ],
+  "output_length": {
+    "$starlark": "len(input['items'])"
+  },
+  "input_split": {
+    "$starlark": "[{'items': [item]} for item in input['items']]"
+  },
+  "input_merge": {
+    "$starlark": "{'items': [sub['items'][0] for sub in input]}"
+  }
+}
